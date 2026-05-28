@@ -88,6 +88,9 @@ PG_PASSWORD = os.getenv("PG_PASSWORD", "")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 SELECTED_MODEL = os.getenv("SELECTED_MODEL", "gemini-2.5-flash-lite")
 
+OLLAMA_MODEL    = os.getenv("OLLAMA_MODEL")          # e.g. "llama3.2", "mistral", "qwen2.5"
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+
 _RELATIONSHIPS_AND_HINTS = """
 • machine_data.machine_id → machines.id
 • alerts.machine_id → machines.id
@@ -211,6 +214,8 @@ class PostgresReActChatbot:
         llm_config: Dict = None,
         selected_model: str = None,
         google_api_key: str = None,
+        ollama_model: str = None,
+        ollama_base_url: str = None,
     ):
         logging.info("Initializing PostgresReActChatbot...")
 
@@ -236,6 +241,9 @@ class PostgresReActChatbot:
             raise
 
         # 2. Initialize LLM
+        _ollama_model = ollama_model or OLLAMA_MODEL
+        _ollama_base_url = ollama_base_url or OLLAMA_BASE_URL
+
         if llm_config is not None:
             self.llm_config = llm_config
             self.selected_model = selected_model
@@ -245,9 +253,18 @@ class PostgresReActChatbot:
                 **{k: v for k, v in llm_config.items() if k not in ["model", "temperature"]},
             )
             logging.info("Using team-specific LLM: %s", selected_model)
+        elif _ollama_model:
+            self.llm = ChatLiteLLM(
+                model=f"ollama/{_ollama_model}",
+                api_base=_ollama_base_url,
+                temperature=0,
+            )
+            self.llm_config = None
+            self.selected_model = _ollama_model
+            logging.info("Using Ollama LLM: %s at %s", _ollama_model, _ollama_base_url)
         else:
             if not google_api_key:
-                raise ValueError("Either llm_config or google_api_key must be provided")
+                raise ValueError("One of llm_config, OLLAMA_MODEL, or google_api_key must be provided")
             os.environ["GOOGLE_API_KEY"] = google_api_key
             self.llm = ChatLiteLLM(
                 model=f"gemini/{SELECTED_MODEL}",
@@ -677,7 +694,10 @@ Your response:"""
 # ------------------------------------------------------------------
 
 def main() -> None:
-    chatbot = PostgresReActChatbot(google_api_key=GOOGLE_API_KEY)
+    if OLLAMA_MODEL:
+        chatbot = PostgresReActChatbot(ollama_model=OLLAMA_MODEL, ollama_base_url=OLLAMA_BASE_URL)
+    else:
+        chatbot = PostgresReActChatbot(google_api_key=GOOGLE_API_KEY)
     print("\n" + "=" * 60)
     print("PostgreSQL ReAct Agent Chatbot is running!")
     print("Commands: exit/quit | clear | history")
