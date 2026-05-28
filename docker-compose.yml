@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  # ── FastAPI backend (local_app.py) ─────────────────────────────────────────
+  # Postgres runs on the host machine — the container reaches it via
+  # host.docker.internal (Docker Desktop) / host-gateway (Linux Docker Engine).
+  backend:
+    build:
+      context: ./yash-unified-edge-insights-backend
+      dockerfile: Dockerfile.local
+    container_name: edge-backend
+    restart: on-failure
+    command: uvicorn local_app:app --host 0.0.0.0 --port 4097
+    env_file:
+      - ./yash-unified-edge-insights-backend/.env   # loads GOOGLE_API_KEY, model config, PG creds
+    environment:
+      PG_HOST: host.docker.internal   # points to the host machine's running Postgres
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # required on Linux; ignored on Docker Desktop
+    ports:
+      - "4097:4097"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4097/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # ── Demo shim — API bridge ─────────────────────────────────────────────────
+  shim:
+    build:
+      context: ./demo-shim
+      dockerfile: Dockerfile
+    container_name: edge-shim
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:4097
+    ports:
+      - "4000:4000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ── React UI (main frontend) ───────────────────────────────────────────────
+  react:
+    build:
+      context: ./yash-unified-user-app
+      dockerfile: Dockerfile
+    container_name: edge-react
+    restart: unless-stopped
+    ports:
+      - "3000:80"     # open http://localhost:3000 in your browser
+    depends_on:
+      - shim

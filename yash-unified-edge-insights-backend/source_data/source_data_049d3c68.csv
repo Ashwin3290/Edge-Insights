@@ -1,0 +1,11 @@
+alert_date,alert_type,alert_count
+2026-05-20 18:30:00+00:00,vibration_spike,1
+2026-05-19 18:30:00+00:00,vibration_spike,7
+2026-05-18 18:30:00+00:00,vibration_spike,10
+2026-05-17 18:30:00+00:00,vibration_spike,6
+2026-05-16 18:30:00+00:00,vibration_spike,10
+2026-05-15 18:30:00+00:00,vibration_spike,6
+2026-05-14 18:30:00+00:00,vibration_spike,7
+2026-05-13 18:30:00+00:00,vibration_spike,10
+2026-05-12 18:30:00+00:00,vibration_spike,7
+2026-05-11 18:30:00+00:00,vibration_spike,9

@@ -1,0 +1,71 @@
+/* Custom thin scrollbar for Ant Design Select dropdown */
+
+/* Prevent the wrapper from having its own extra outer scrollbar */
+.ant-select-dropdown,
+.custom-select-dropdown {
+  overflow: hidden !important;
+}
+
+/* Hide Ant Design's simulated DOM scrollbar to prevent double scrollbar effect */
+.rc-virtual-list-scrollbar {
+  display: none !important;
+}
+
+/* Style ALL native scrollbars inside the dropdown */
+.custom-select-dropdown *::-webkit-scrollbar,
+.ant-select-dropdown *::-webkit-scrollbar,
+.custom-select-dropdown::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar {
+  width: 6px !important;
+  background: transparent !important;
+}
+
+.custom-select-dropdown *::-webkit-scrollbar-thumb,
+.ant-select-dropdown *::-webkit-scrollbar-thumb,
+.custom-select-dropdown::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb {
+  background: #d1d5db !important;
+  border-radius: 9999px !important;
+}
+
+.custom-select-dropdown *::-webkit-scrollbar-thumb:hover,
+.ant-select-dropdown *::-webkit-scrollbar-thumb:hover,
+.custom-select-dropdown::-webkit-scrollbar-thumb:hover,
+.ant-select-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af !important;
+}
+
+.custom-select-dropdown *::-webkit-scrollbar-track,
+.ant-select-dropdown *::-webkit-scrollbar-track,
+.custom-select-dropdown::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track {
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+
+/* Force hide all top/bottom button arrows */
+.custom-select-dropdown *::-webkit-scrollbar-button,
+.ant-select-dropdown *::-webkit-scrollbar-button,
+.custom-select-dropdown::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
+.custom-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar-button,
+.ant-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar-button,
+.custom-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar-button:start,
+.custom-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar-button:end,
+.custom-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar-button:decrement,
+.custom-select-dropdown .rc-virtual-list-holder::-webkit-scrollbar-button:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* For Firefox */
+.custom-select-dropdown *,
+.ant-select-dropdown *,
+.custom-select-dropdown,
+.ant-select-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}

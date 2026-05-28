@@ -1,0 +1,11 @@
+id,machine_id,message,timestamp
+123,3,Vibration 5.67 g exceeded threshold on machine 3.,2026-05-20 22:30:00+00:00
+122,3,Vibration 5.572 g exceeded threshold on machine 3.,2026-05-20 18:25:00+00:00
+121,3,Vibration 5.573 g exceeded threshold on machine 3.,2026-05-20 14:20:00+00:00
+120,3,Vibration 5.872 g exceeded threshold on machine 3.,2026-05-20 10:15:00+00:00
+119,3,Vibration 5.627 g exceeded threshold on machine 3.,2026-05-20 06:10:00+00:00
+118,3,Vibration 6.088 g exceeded threshold on machine 3.,2026-05-20 02:05:00+00:00
+117,3,Vibration 5.885 g exceeded threshold on machine 3.,2026-05-19 22:00:00+00:00
+115,3,Vibration 5.826 g exceeded threshold on machine 3.,2026-05-19 17:55:00+00:00
+113,3,Vibration 6.149 g exceeded threshold on machine 3.,2026-05-19 13:50:00+00:00
+111,3,Vibration 6.014 g exceeded threshold on machine 3.,2026-05-19 09:45:00+00:00

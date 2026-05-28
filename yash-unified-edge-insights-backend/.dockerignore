@@ -1,0 +1,13 @@
+.env
+.venv
+agents/.env
+temp/*
+__pycache__
+*.pyc
+*.pyo
+*.duckdb
+app.log
+*.log
+source_data/
+.git
+.gitignore

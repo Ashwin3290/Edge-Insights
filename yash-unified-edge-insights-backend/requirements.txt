@@ -1,0 +1,42 @@
+fastapi
+pydantic
+urllib3
+contextlib2
+python-dotenv
+langchain-community
+langchain-google-genai
+litellm==1.80.11
+langchain-litellm==0.3.2
+SQLAlchemy
+psycopg2-binary
+# psycopg2
+pandas
+uvicorn
+fastmcp
+kafka-python
+PyJWT
+supabase
+kafka-python
+mangum
+starlette
+httpx
+boto3
+plotly>=5.0.0
+
+# OpenTelemetry Core
+opentelemetry-api>=1.20.0
+opentelemetry-sdk>=1.20.0
+opentelemetry-instrumentation>=0.41b0
+opentelemetry-instrumentation-fastapi>=0.41b0
+opentelemetry-instrumentation-requests>=0.41b0
+opentelemetry-instrumentation-logging>=0.41b0
+opentelemetry-instrumentation-httpx>=0.41b0
+
+# OpenTelemetry Exporters
+opentelemetry-exporter-otlp>=1.20.0
+opentelemetry-exporter-otlp-proto-http>=1.20.0
+
+# AWS X-Ray Integration
+aws-xray-sdk>=2.12.0
+opentelemetry-propagator-aws-xray>=1.0.1
+
